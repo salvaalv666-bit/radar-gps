@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%2310b981%22/><circle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23fff%22/></svg>" />
   <title>RADAR TÁCTICO // GEO-OS</title>
 
   <!-- Tailwind CSS -->
@@ -18,7 +19,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
   <script>
-    tailwind.config = {
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -198,6 +200,188 @@
     }
     .leaflet-popup-close-button {
       color: #94a3b8 !important;
+    }
+
+    /* Compatibilidad local: mantiene la interfaz usable si los CDNs no están disponibles */
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .relative { position: relative; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .block { display: block; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .min-w-0 { min-width: 0; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .inset-0 { inset: 0; }
+    .top-3 { top: 0.75rem; }
+    .top-36 { top: 9rem; }
+    .bottom-3 { bottom: 0.75rem; }
+    .left-3 { left: 0.75rem; }
+    .right-3 { right: 0.75rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-20 { z-index: 20; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .w-full { width: 100%; }
+    .w-3 { width: 0.75rem; }
+    .w-4 { width: 1rem; }
+    .h-full { height: 100%; }
+    .h-3 { height: 0.75rem; }
+    .h-4 { height: 1rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-h-52 { max-height: 13rem; }
+    .overflow-y-auto { overflow-y: auto; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-style: solid; }
+    .border-tactical-border { border-color: rgba(16,185,129,.28); }
+    .border-white\/5 { border-color: rgba(255,255,255,.05); }
+    .border-white\/10 { border-color: rgba(255,255,255,.10); }
+    .border-cyan-400\/40 { border-color: rgba(34,211,238,.40); }
+    .border-cyan-500\/40 { border-color: rgba(6,182,212,.40); }
+    .border-emerald-400\/50 { border-color: rgba(52,211,153,.50); }
+    .border-emerald-500\/40 { border-color: rgba(16,185,129,.40); }
+    .border-rose-500\/30 { border-color: rgba(244,63,94,.30); }
+    .bg-tactical-panel { background: rgba(10,17,22,.88); }
+    .bg-black\/40 { background: rgba(0,0,0,.40); }
+    .bg-black\/50 { background: rgba(0,0,0,.50); }
+    .bg-black\/60 { background: rgba(0,0,0,.60); }
+    .bg-black\/75 { background: rgba(0,0,0,.75); }
+    .bg-slate-900\/95 { background: rgba(15,23,42,.95); }
+    .bg-cyan-500\/15 { background: rgba(6,182,212,.15); }
+    .bg-cyan-950\/40 { background: rgba(8,51,68,.40); }
+    .bg-emerald-400 { background: #34d399; }
+    .bg-emerald-500 { background: #10b981; }
+    .bg-emerald-500\/20 { background: rgba(16,185,129,.20); }
+    .bg-emerald-950\/50 { background: rgba(2,44,34,.50); }
+    .bg-rose-950\/30 { background: rgba(76,5,25,.30); }
+    .bg-\[\#0a1116\] { background: #0a1116; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: .05em; }
+    .text-left { text-align: left; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text-white { color: #fff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-950 { color: #020617; }
+    .text-cyan-300 { color: #67e8f9; }
+    .text-cyan-400 { color: #22d3ee; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-rose-300 { color: #fda4af; }
+    .text-rose-400 { color: #fb7185; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .select-none { user-select: none; }
+    .backdrop-blur-md { backdrop-filter: blur(12px); }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,.3); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,.4); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,.55); }
+    .shadow-black\/60 { --shadow-color: rgba(0,0,0,.60); }
+    .shadow-black\/70 { --shadow-color: rgba(0,0,0,.70); }
+    .shadow-black\/80 { --shadow-color: rgba(0,0,0,.80); }
+    .transition { transition: all .15s ease; }
+    .transition-opacity { transition: opacity .25s ease; }
+    .opacity-75 { opacity: .75; }
+    .active\:scale-95:active { transform: scale(.95); }
+    .hover\:text-white:hover { color: #fff; }
+    .hover\:text-rose-300:hover { color: #fda4af; }
+    .hover\:bg-white\/10:hover { background: rgba(255,255,255,.10); }
+    .hover\:bg-cyan-900\/60:hover { background: rgba(22,78,99,.60); }
+    .hover\:bg-cyan-500\/25:hover { background: rgba(6,182,212,.25); }
+    .hover\:bg-emerald-400:hover { background: #34d399; }
+    .hover\:bg-emerald-500\/30:hover { background: rgba(16,185,129,.30); }
+    .hover\:bg-emerald-900\/70:hover { background: rgba(6,78,59,.70); }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:border-cyan-400:focus { border-color: #22d3ee; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: .375rem; }
+    .animate-ping { animation: ping 1.2s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes ping { 75%,100% { transform: scale(2); opacity: 0; } }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .sm\:text-xs { font-size: .75rem; line-height: 1rem; }
+      .sm\:text-sm { font-size: .875rem; line-height: 1.25rem; }
+    }
+
+    #map.fallback-map {
+      background:
+        linear-gradient(rgba(16,185,129,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16,185,129,.08) 1px, transparent 1px),
+        radial-gradient(circle at center, #0c1618 0, #05080a 68%);
+      background-size: 40px 40px, 40px 40px, 100% 100%;
+    }
+    .fallback-user-marker,
+    .fallback-waypoint-marker,
+    .fallback-accuracy-circle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .fallback-accuracy-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px dashed rgba(16,185,129,.55);
+      background: rgba(16,185,129,.06);
+    }
+    .fallback-user-marker { z-index: 4; }
+    .fallback-waypoint-marker {
+      z-index: 3;
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      border: 2px solid #ecfeff;
+      background: #06b6d4;
+      box-shadow: 0 0 16px #06b6d4;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -382,11 +566,22 @@
     let waypointLayers = {};
     let activeTargetLine = null;
     let pendingWaypointCoords = null;
+    let leafletAvailable = typeof window.L !== 'undefined';
+    let fallbackBasePosition = null;
 
     /**
      * INICIALIZACIÓN DEL MAPA LEAFLET CON ESTILO OSCURO CARTODB
      */
     function initMap() {
+      if (!leafletAvailable) {
+        initFallbackMap();
+        loadWaypoints();
+        startRealGeolocation();
+        updateStatusUI('GPS ACTIVO // MAPA SIN CDNs', 'amber');
+        showToast('Modo sin conexión: mapa local activo');
+        return;
+      }
+
       map = L.map('map', {
         zoomControl: false,
         attributionControl: true
@@ -439,6 +634,59 @@
 
       // Iniciar rastreo GPS real
       startRealGeolocation();
+    }
+
+    function initFallbackMap() {
+      const mapElement = document.getElementById('map');
+      mapElement.classList.add('fallback-map');
+      fallbackBasePosition = { lat: currentPosition.lat, lng: currentPosition.lng };
+
+      accuracyCircle = {
+        element: document.createElement('div'),
+        setLatLng() {},
+        setRadius(radius) {
+          const size = Math.max(44, Math.min(220, radius * 8));
+          this.element.style.width = `${size}px`;
+          this.element.style.height = `${size}px`;
+        }
+      };
+      accuracyCircle.element.className = 'fallback-accuracy-circle';
+      mapElement.appendChild(accuracyCircle.element);
+
+      userMarker = {
+        element: document.createElement('div'),
+        setLatLng(position) {
+          positionUserOnFallbackMap(this.element, position[0], position[1]);
+        },
+        openPopup() {}
+      };
+      userMarker.element.className = 'fallback-user-marker';
+      userMarker.element.innerHTML = `
+        <div class="radar-marker-wrapper">
+          <div class="radar-sweep"></div>
+          <div class="radar-ring-inner"></div>
+          <div class="radar-pulse"></div>
+          <div class="radar-core"></div>
+        </div>`;
+      mapElement.appendChild(userMarker.element);
+
+      map = {
+        setView(position) {
+          positionUserOnFallbackMap(userMarker.element, position[0], position[1]);
+        },
+        on() {},
+        removeLayer(layer) {
+          if (layer?.element) layer.element.remove();
+        }
+      };
+    }
+
+    function positionUserOnFallbackMap(element, lat, lng) {
+      if (!fallbackBasePosition) return;
+      const x = 50 + ((lng - fallbackBasePosition.lng) / 0.02) * 100;
+      const y = 50 - ((lat - fallbackBasePosition.lat) / 0.02) * 100;
+      element.style.left = `${Math.max(8, Math.min(92, x))}%`;
+      element.style.top = `${Math.max(18, Math.min(82, y))}%`;
     }
 
     /**
@@ -683,7 +931,18 @@
     function loadWaypoints() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        waypoints = Array.isArray(saved) ? saved : [];
+        waypoints = Array.isArray(saved) ? saved.filter(waypoint =>
+          waypoint &&
+          Number.isFinite(Number(waypoint.lat)) &&
+          Number.isFinite(Number(waypoint.lng)) &&
+          typeof waypoint.label === 'string'
+        ).map(waypoint => ({
+          id: waypoint.id ?? Date.now(),
+          lat: Number(waypoint.lat),
+          lng: Number(waypoint.lng),
+          label: waypoint.label,
+          createdAt: waypoint.createdAt
+        })) : [];
       } catch (error) {
         console.warn('No se pudieron cargar los puntos:', error);
         waypoints = [];
@@ -696,6 +955,29 @@
       waypointLayers = {};
 
       waypoints.forEach(waypoint => {
+        if (!leafletAvailable) {
+          const mapElement = document.getElementById('map');
+          const markerElement = document.createElement('button');
+          markerElement.type = 'button';
+          markerElement.className = 'fallback-waypoint-marker';
+          markerElement.title = waypoint.label;
+          markerElement.setAttribute('aria-label', waypoint.label);
+          markerElement.addEventListener('click', () => {
+            showToast(waypoint.label);
+          });
+          mapElement.appendChild(markerElement);
+          positionUserOnFallbackMap(markerElement, waypoint.lat, waypoint.lng);
+
+          const marker = {
+            element: markerElement,
+            openPopup() {
+              showToast(waypoint.label);
+            }
+          };
+          waypointLayers[waypoint.id] = marker;
+          return;
+        }
+
         const waypointIcon = L.divIcon({
           className: 'custom-waypoint-icon',
           html: '<div class="waypoint-pin"><div class="waypoint-diamond"></div></div>',
