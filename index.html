@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
@@ -446,6 +445,11 @@
      * RASTREO GPS EN VIVO (navigator.geolocation.watchPosition)
      */
     function startRealGeolocation() {
+      if (window.isSecureContext === false) {
+        activateFallbackSimulation('GPS REAL REQUIERE HTTPS');
+        return;
+      }
+
       if (!('geolocation' in navigator)) {
         activateFallbackSimulation('GPS NO SOPORTADO - MODO SIMULACIÓN');
         return;
@@ -529,4 +533,250 @@
     }
 
     function stopSimulationMode() {
-      isSimula
+      isSimulationMode = false;
+
+      if (simInterval) {
+        clearInterval(simInterval);
+        simInterval = null;
+      }
+
+      const simBtn = document.getElementById('btn-sim-toggle');
+      simBtn.textContent = 'SIM: OFF';
+      simBtn.classList.remove('border-amber-400', 'text-amber-300');
+      simBtn.classList.add('border-cyan-500/40', 'text-cyan-300');
+
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+
+      startRealGeolocation();
+      showToast('Reintentando ubicación GPS real');
+    }
+
+    function toggleSimulationMode() {
+      if (isSimulationMode) {
+        stopSimulationMode();
+      } else {
+        activateFallbackSimulation('MODO SIMULACIÓN TÁCTICO ACTIVO');
+      }
+    }
+
+    function refreshPositionOnMap(centerMap) {
+      if (!map || !userMarker || !accuracyCircle) return;
+
+      const position = [currentPosition.lat, currentPosition.lng];
+      userMarker.setLatLng(position);
+      accuracyCircle.setLatLng(position);
+      accuracyCircle.setRadius(currentPosition.accuracy);
+
+      updateTelemetry();
+
+      if (centerMap) {
+        map.setView(position, 16, { animate: true });
+      }
+    }
+
+    function centerOnUser() {
+      if (!map) return;
+      map.setView([currentPosition.lat, currentPosition.lng], 16, { animate: true });
+      showToast('Centrado en la ubicación actual');
+    }
+
+    function updateTelemetry() {
+      document.getElementById('val-lat').textContent = currentPosition.lat.toFixed(5);
+      document.getElementById('val-lng').textContent = currentPosition.lng.toFixed(5);
+      document.getElementById('val-acc').textContent = `${Math.round(currentPosition.accuracy)} m`;
+      document.getElementById('val-alt').textContent =
+        currentPosition.altitude == null ? '-- m' : `${Math.round(currentPosition.altitude)} m`;
+      document.getElementById('val-spd').textContent = `${currentPosition.speed.toFixed(1)} km/h`;
+      document.getElementById('val-hdg').textContent =
+        currentPosition.heading == null ? '---°' : `${Math.round(currentPosition.heading)}°`;
+    }
+
+    function updateStatusUI(message, color) {
+      const statusText = document.getElementById('gps-status-text');
+      const statusDot = document.getElementById('status-dot');
+      const statusPing = document.getElementById('status-ping');
+
+      statusText.textContent = message;
+      statusDot.className = 'relative inline-flex rounded-full h-3 w-3';
+      statusPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full opacity-75';
+
+      if (color === 'amber') {
+        statusDot.classList.add('bg-amber-500');
+        statusPing.classList.add('bg-amber-400');
+      } else if (color === 'rose') {
+        statusDot.classList.add('bg-rose-500');
+        statusPing.classList.add('bg-rose-400');
+      } else {
+        statusDot.classList.add('bg-emerald-500');
+        statusPing.classList.add('bg-emerald-400');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-box');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      toast.style.opacity = '1';
+
+      clearTimeout(showToast.timer);
+      showToast.timer =       setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.classList.add('hidden'), 250);
+      }, 3000);
+    }
+
+    function openWaypointModal(lat, lng, useCurrentPosition) {
+      if (useCurrentPosition) {
+        lat = currentPosition.lat;
+        lng = currentPosition.lng;
+      }
+
+      pendingWaypointCoords = { lat, lng };
+      document.getElementById('modal-coords-preview').textContent =
+        `LAT: ${lat.toFixed(5)} | LNG: ${lng.toFixed(5)}`;
+      document.getElementById('waypoint-label-input').value = '';
+
+      const modal = document.getElementById('waypoint-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('waypoint-label-input').focus();
+    }
+
+    function closeWaypointModal() {
+      const modal = document.getElementById('waypoint-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingWaypointCoords = null;
+    }
+
+    function confirmSaveWaypoint() {
+      if (!pendingWaypointCoords) return;
+
+      const input = document.getElementById('waypoint-label-input');
+      const label = input.value.trim() || 'Punto sin nombre';
+      const waypoint = {
+        id: Date.now(),
+        lat: pendingWaypointCoords.lat,
+        lng: pendingWaypointCoords.lng,
+        label,
+        createdAt: new Date().toISOString()
+      };
+
+      waypoints.push(waypoint);
+      saveWaypoints();
+      renderWaypoints();
+      closeWaypointModal();
+      showToast('Punto guardado');
+    }
+
+    function saveWaypoints() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(waypoints));
+      } catch (error) {
+        console.warn('No se pudieron guardar los puntos:', error);
+      }
+    }
+
+    function loadWaypoints() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        waypoints = Array.isArray(saved) ? saved : [];
+      } catch (error) {
+        console.warn('No se pudieron cargar los puntos:', error);
+        waypoints = [];
+      }
+      renderWaypoints();
+    }
+
+    function renderWaypoints() {
+      Object.values(waypointLayers).forEach(layer => map.removeLayer(layer));
+      waypointLayers = {};
+
+      waypoints.forEach(waypoint => {
+        const waypointIcon = L.divIcon({
+          className: 'custom-waypoint-icon',
+          html: '<div class="waypoint-pin"><div class="waypoint-diamond"></div></div>',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12]
+        });
+
+        const marker = L.marker([waypoint.lat, waypoint.lng], {
+          icon: waypointIcon
+        }).addTo(map);
+
+        marker.bindPopup(`<strong>${escapeHtml(waypoint.label)}</strong><br><span class="font-mono text-[10px]">${waypoint.lat.toFixed(5)}, ${waypoint.lng.toFixed(5)}</span>`);
+        waypointLayers[waypoint.id] = marker;
+      });
+
+      document.getElementById('wp-count').textContent = waypoints.length;
+      document.getElementById('btn-wp-badge').textContent = waypoints.length;
+
+      const list = document.getElementById('waypoints-list');
+      list.innerHTML = '';
+
+      if (waypoints.length === 0) {
+        list.innerHTML = '<p class="text-slate-400 font-mono text-[11px] py-2">No hay puntos guardados.</p>';
+        return;
+      }
+
+      waypoints.slice().reverse().forEach(waypoint => {
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between gap-2 rounded-lg border border-white/5 bg-black/30 px-2.5 py-2';
+        item.innerHTML = `
+          <button class="min-w-0 flex-1 text-left" data-waypoint-id="${waypoint.id}">
+            <span class="block truncate text-slate-100">${escapeHtml(waypoint.label)}</span>
+            <span class="block font-mono text-[9px] text-cyan-400">${waypoint.lat.toFixed(5)}, ${waypoint.lng.toFixed(5)}</span>
+          </button>
+          <button class="text-rose-400 hover:text-rose-300 px-1" data-delete-id="${waypoint.id}" title="Eliminar punto">✕</button>
+        `;
+
+        item.querySelector('[data-waypoint-id]').addEventListener('click', () => {
+          map.setView([waypoint.lat, waypoint.lng], 17, { animate: true });
+          waypointLayers[waypoint.id]?.openPopup();
+        });
+        item.querySelector('[data-delete-id]').addEventListener('click', () => {
+          deleteWaypoint(waypoint.id);
+        });
+        list.appendChild(item);
+      });
+    }
+
+    function deleteWaypoint(id) {
+      waypoints = waypoints.filter(waypoint => waypoint.id !== id);
+      saveWaypoints();
+      renderWaypoints();
+      showToast('Punto eliminado');
+    }
+
+    function clearAllWaypoints() {
+      if (waypoints.length === 0) return;
+      waypoints = [];
+      saveWaypoints();
+      renderWaypoints();
+      showToast('Puntos eliminados');
+    }
+
+    function toggleDrawer() {
+      const drawer = document.getElementById('waypoints-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function escapeHtml(value) {
+      const element = document.createElement('span');
+      element.textContent = String(value);
+      return element.innerHTML;
+    }
+
+    // La geolocalización del navegador solo funciona de forma segura en HTTPS
+    // o en localhost. GitHub Pages cumple esta condición.
+    if (window.isSecureContext === false) {
+      updateStatusUI('REQUIERE HTTPS PARA GPS REAL', 'rose');
+    }
+
+    window.addEventListener('DOMContentLoaded', initMap);
+  </script>
+</body>
+</html>
